@@ -2,6 +2,9 @@
   // Skip inside iframe embeds used by the portfolio door transition
   if (document.documentElement.classList.contains('embed') || window.self !== window.top) return;
 
+  // Leave '' for same-site (/ai-studio/), or set to your separate AI website URL e.g. 'https://abdullah-ai.vercel.app'
+  const AI_API_BASE = '';
+
   const HISTORY = [
     {
       role: 'assistant',
@@ -151,7 +154,7 @@
 
       let reply = '';
       try {
-        const res = await fetch('/api/chat/', {
+        const res = await fetch(`${AI_API_BASE}/api/chat/`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ messages: HISTORY.slice(-10) })
@@ -186,6 +189,23 @@
     });
 
     window.openVapiAssistant = () => setOpen(true);
+
+    // Sync live name, subtitle, and greeting from AI Studio (/api/config/)
+    fetch(`${AI_API_BASE}/api/config/`)
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data || !data.config) return;
+        const c = data.config;
+        const titleEl = panel.querySelector('.ab-ai-title b');
+        const subEl = panel.querySelector('.ab-ai-title span');
+        if (titleEl && c.name) titleEl.textContent = c.name;
+        if (subEl && c.subtitle) subEl.textContent = c.subtitle;
+        if (c.greeting && HISTORY.length === 1 && HISTORY[0].role === 'assistant') {
+          HISTORY[0].content = c.greeting;
+          renderMessages();
+        }
+      })
+      .catch(() => {});
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountWidget);
