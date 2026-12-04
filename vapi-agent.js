@@ -47,9 +47,19 @@
     widgetEl.setAttribute('accent-color', theme === 'dark' ? '#D9C6C6' : '#6B4F4F');
     widgetEl.setAttribute('cta-title', 'Ask AI');
     widgetEl.setAttribute('title', 'Abdullah Bajwa · AI Assistant');
-    widgetEl.setAttribute('main-label', 'Ask about my work, AI systems, or book a call');
+    widgetEl.setAttribute('main-label', 'Ask about Abdullah Bajwa’s skills, experience & projects');
     widgetEl.setAttribute('start-button-text', 'Start Voice / Chat');
     widgetEl.setAttribute('end-button-text', 'End');
+    widgetEl.setAttribute('assistant-overrides', JSON.stringify({
+      firstMessage: "Hi! I'm Abdullah Bajwa's AI portfolio assistant. Ask me about his skills, work experience, AI/web/app projects, or how to hire him!",
+      variableValues: {
+        ownerName: 'Abdullah Bajwa',
+        role: 'Freelance Web Developer, App Developer, UI/UX Designer, Graphic Designer, AI Developer & Photographer',
+        email: 'ahsanstarn@gmail.com',
+        skills: 'Web Development, iOS/App Development, AI Development (Vapi Voice Agents, LLM Workflows, RAG, AI Web Apps), UI/UX Design (Figma, Framer), Graphic Design (Adobe Illustrator), Photography',
+        experience: 'Independent Freelancer (Oct 2026-Now); Graphic Designer at Himspring LLC (Jul-Sep 2026); UI/UX Designer at Quicko Pvt Ltd (Jan-Jun 2026); Graphic Designer Intern at WBT (Jan-May 2025); B.Tech Computer Science at PDEU (2022-2026)'
+      }
+    }));
     document.body.appendChild(widgetEl);
 
     new MutationObserver(() => {
