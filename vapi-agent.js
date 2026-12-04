@@ -2,154 +2,190 @@
   // Skip inside iframe embeds used by the portfolio door transition
   if (document.documentElement.classList.contains('embed') || window.self !== window.top) return;
 
-  const VAPI_ASSISTANT_ID = 'f0175a76-a104-47aa-b216-bec5145e848c';
-  // Paste your Vapi Public API Key from https://dashboard.vapi.ai/org/api-keys
-  const VAPI_PUBLIC_KEY = '056a9feb-bfd3-4170-92b8-01afb7e01d1f';
-
-  const params = new URLSearchParams(location.search);
-  const urlKey = params.get('vapiKey');
-  if (urlKey) {
-    try { localStorage.setItem('vapi_public_key', urlKey.trim()); } catch (e) {}
-  }
-
-  const getPublicKey = () => {
-    if (VAPI_PUBLIC_KEY && VAPI_PUBLIC_KEY !== 'YOUR_VAPI_PUBLIC_KEY') return VAPI_PUBLIC_KEY;
-    try { return localStorage.getItem('vapi_public_key') || ''; } catch (e) { return ''; }
-  };
-
-  const getTheme = () => (document.documentElement.dataset.mode === 'dark' ? 'dark' : 'light');
-
-  let widgetEl = null;
-
-  function mountVapiWidget(publicKey) {
-    const existingSetup = document.getElementById('vapi-setup-launcher');
-    if (existingSetup) existingSetup.remove();
-    const existingModal = document.getElementById('vapi-setup-modal');
-    if (existingModal) existingModal.remove();
-
-    if (!document.querySelector('script[data-vapi-widget]')) {
-      const s = document.createElement('script');
-      s.src = 'https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js';
-      s.async = true;
-      s.type = 'text/javascript';
-      s.dataset.vapiWidget = '1';
-      document.head.appendChild(s);
+  const HISTORY = [
+    {
+      role: 'assistant',
+      content: "Hi! I'm **Abdullah Bajwa's AI Assistant**. Ask me about his **skills**, **work experience**, **AI/web/app projects**, or **how to hire him**!"
     }
+  ];
 
-    if (widgetEl) widgetEl.remove();
-    const theme = getTheme();
-    widgetEl = document.createElement('vapi-widget');
-    widgetEl.setAttribute('public-key', publicKey);
-    widgetEl.setAttribute('assistant-id', VAPI_ASSISTANT_ID);
-    widgetEl.setAttribute('mode', 'hybrid');
-    widgetEl.setAttribute('theme', theme);
-    widgetEl.setAttribute('size', 'compact');
-    widgetEl.setAttribute('accent-color', theme === 'dark' ? '#D9C6C6' : '#6B4F4F');
-    widgetEl.setAttribute('cta-title', 'Ask AI');
-    widgetEl.setAttribute('title', 'Abdullah Bajwa · AI Assistant');
-    widgetEl.setAttribute('main-label', 'Ask about Abdullah Bajwa’s skills, experience & projects');
-    widgetEl.setAttribute('start-button-text', 'Start Voice / Chat');
-    widgetEl.setAttribute('end-button-text', 'End');
-    widgetEl.setAttribute('assistant-overrides', JSON.stringify({
-      firstMessage: "Hi! I'm Abdullah Bajwa's AI portfolio assistant. Ask me about his skills, work experience, AI/web/app projects, or how to hire him!",
-      variableValues: {
-        ownerName: 'Abdullah Bajwa',
-        role: 'Freelance Web Developer, App Developer, UI/UX Designer, Graphic Designer, AI Developer & Photographer',
-        email: 'ahsanstarn@gmail.com',
-        skills: 'Web Development, iOS/App Development, AI Development (Vapi Voice Agents, LLM Workflows, RAG, AI Web Apps), UI/UX Design (Figma, Framer), Graphic Design (Adobe Illustrator), Photography',
-        experience: 'Independent Freelancer (Oct 2026-Now); Graphic Designer at Himspring LLC (Jul-Sep 2026); UI/UX Designer at Quicko Pvt Ltd (Jan-Jun 2026); Graphic Designer Intern at WBT (Jan-May 2025); B.Tech Computer Science at PDEU (2022-2026)'
-      }
-    }));
-    document.body.appendChild(widgetEl);
-
-    new MutationObserver(() => {
-      if (!widgetEl) return;
-      const t = getTheme();
-      widgetEl.setAttribute('theme', t);
-      widgetEl.setAttribute('accent-color', t === 'dark' ? '#D9C6C6' : '#6B4F4F');
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
+  function localFallback(text) {
+    const q = String(text || '').toLowerCase();
+    if (/hire|contact|email|book|price|cost|quote|project|kaam|rabta/.test(q)) {
+      return "You can hire Abdullah Bajwa by clicking **Hire me** on the website or emailing **ahsanstarn@gmail.com** with your scope, timeline, and budget. He replies within 1 business day!";
+    }
+    if (/ai|agent|vapi|llm|rag|bot|chatbot|voice/.test(q)) {
+      return "Abdullah builds **AI Voice & Chat Agents**, **LLM workflows & tool calling**, **RAG knowledge bases**, and **custom AI web apps/copilots**. Open the **AI Development** door to see 6 featured AI systems!";
+    }
+    if (/exp|experience|work|history|story|job|intern|quicko|himspring|wbt|degree|edu|college/.test(q)) {
+      return "**Abdullah Bajwa's Experience:**\n• **Independent Freelancer** (Oct 2026–Now): Websites, iOS apps, AI agents & design\n• **Graphic Designer @ Himspring LLC** (Jul–Sep 2026)\n• **UI/UX Designer @ Quicko Pvt Ltd** (Jan–Jun 2026): Figma & Framer financial tools\n• **Graphic Design Intern @ WBT** (Jan–May 2025)\n• **B.Tech Computer Science**, PDEU (2022–2026)";
+    }
+    if (/skill|stack|know|kya|aata|service|web|app|ios|ui|ux|figma|graphic|photo/.test(q)) {
+      return "**Abdullah's Core Skills:**\n1. **Web Development** (HTML/CSS/JS, Next.js, Framer, SEO)\n2. **App Development** (Native iOS apps & games)\n3. **AI Development** (Voice/Chat Agents, RAG, LLM Copilots)\n4. **UI/UX Design** (Figma, wireframes, prototypes)\n5. **Graphic Design** (Adobe Illustrator, branding, pitch decks)\n6. **Photography** (Architecture, concerts, sport, product)";
+    }
+    return "Abdullah Bajwa is a remote-first **Web, App & AI Developer**, **UI/UX & Graphic Designer**, and **Photographer** (B.Tech CS, PDEU). Ask me about his **skills**, **experience**, **projects**, or **contact info**!";
   }
 
-  function mountSetupLauncher() {
-    if (document.getElementById('vapi-setup-launcher')) return;
+  function formatMsg(text) {
+    const esc = String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    return esc
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+  }
+
+  function mountWidget() {
+    if (document.getElementById('ab-ai-root')) return;
 
     const style = document.createElement('style');
     style.textContent = `
-      #vapi-setup-launcher{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(max(20px,env(safe-area-inset-bottom)) + 64px);z-index:95;
-        display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 18px;border-radius:999px;border:1px solid rgba(var(--fg-rgb,26,24,24),.16);
-        background:var(--fg,#1A1818);color:var(--bg,#E8E4E0);font-family:var(--font,system-ui,sans-serif);font-size:13.5px;font-weight:600;
-        cursor:pointer;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.16,1,.3,1),opacity .25s}
-      #vapi-setup-launcher:hover{transform:translateY(-2px)}
-      #vapi-setup-launcher i{width:8px;height:8px;border-radius:50%;background:#5eead4;box-shadow:0 0 0 4px rgba(94,234,212,.2)}
-      #vapi-setup-modal{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:20px;
-        background:rgba(10,10,10,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-      #vapi-setup-modal.open{display:flex}
-      #vapi-setup-box{width:100%;max-width:440px;border-radius:22px;padding:26px;background:var(--card,#F3F0EC);color:var(--fg,#1A1818);
-        border:1px solid rgba(var(--fg-rgb,26,24,24),.12);box-shadow:0 30px 70px -20px rgba(0,0,0,.45);font-family:var(--font,system-ui,sans-serif)}
-      #vapi-setup-box h3{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
-      #vapi-setup-box p{font-size:14px;line-height:1.55;opacity:.78;margin-bottom:14px}
-      #vapi-setup-box code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:2px 6px;border-radius:6px;background:rgba(var(--fg-rgb,26,24,24),.08)}
-      #vapi-setup-box input{width:100%;height:42px;padding:0 12px;border-radius:10px;border:1px solid rgba(var(--fg-rgb,26,24,24),.2);
-        background:transparent;color:inherit;font-size:13.5px;margin-bottom:12px}
-      #vapi-setup-actions{display:flex;gap:10px;justify-content:flex-end}
-      #vapi-setup-actions button{height:38px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(var(--fg-rgb,26,24,24),.16);background:transparent;color:inherit}
-      #vapi-setup-actions button.primary{background:var(--fg,#1A1818);color:var(--bg,#E8E4E0);border-color:transparent}
+      #ab-ai-root{--ai-bg:#FBFAF8;--ai-fg:#1A1818;--ai-muted:rgba(26,24,24,.62);--ai-border:rgba(26,24,24,.12);
+        --ai-accent:#6B4F4F;--ai-user-bg:#6B4F4F;--ai-user-fg:#FBFAF8;--ai-bot-bg:#EFECE7;
+        font-family:var(--font,'Onest',ui-sans-serif,system-ui,sans-serif)}
+      html[data-mode="dark"] #ab-ai-root{--ai-bg:#1F1D1D;--ai-fg:#E8E4E0;--ai-muted:rgba(232,228,224,.62);--ai-border:rgba(232,228,224,.14);
+        --ai-accent:#D9C6C6;--ai-user-bg:#D9C6C6;--ai-user-fg:#1A1818;--ai-bot-bg:#2B2828}
+      #ab-ai-fab{position:fixed;right:max(1.25rem,env(safe-area-inset-right));bottom:max(1.25rem,env(safe-area-inset-bottom));z-index:95;
+        display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--ai-border);
+        background:var(--fg,#1A1818);color:var(--bg,#E8E4E0);font:600 14px/1 inherit;cursor:pointer;
+        box-shadow:0 14px 32px -10px rgba(0,0,0,.42);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+      #ab-ai-fab:hover{transform:translateY(-2px)}
+      #ab-ai-fab i{width:8px;height:8px;border-radius:50%;background:#14b8a6;box-shadow:0 0 0 4px rgba(20,184,166,.22)}
+      #ab-ai-panel{position:fixed;right:max(1.25rem,env(safe-area-inset-right));bottom:max(1.25rem,env(safe-area-inset-bottom));z-index:130;
+        width:min(390px,calc(100vw - 24px));height:min(540px,calc(100svh - 32px));border-radius:22px;
+        background:var(--ai-bg);color:var(--ai-fg);border:1px solid var(--ai-border);
+        box-shadow:0 28px 70px -18px rgba(0,0,0,.45);display:none;flex-direction:column;overflow:hidden}
+      #ab-ai-panel.open{display:flex;animation:abAiIn .24s cubic-bezier(.16,1,.3,1)}
+      @keyframes abAiIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+      .ab-ai-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--ai-border)}
+      .ab-ai-title{display:flex;align-items:center;gap:10px}
+      .ab-ai-dot{width:9px;height:9px;border-radius:50%;background:#14b8a6;flex:none}
+      .ab-ai-title b{display:block;font-size:14.5px;font-weight:600;line-height:1.2}
+      .ab-ai-title span{display:block;font-size:12px;color:var(--ai-muted)}
+      .ab-ai-actions{display:flex;align-items:center;gap:6px}
+      .ab-ai-icon{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--ai-fg);cursor:pointer;display:grid;place-items:center;opacity:.72}
+      .ab-ai-icon:hover{opacity:1;background:rgba(128,128,128,.12)}
+      .ab-ai-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+      .ab-ai-msg{max-width:86%;padding:10px 13px;border-radius:15px;font-size:13.5px;line-height:1.5;word-wrap:break-word}
+      .ab-ai-msg--bot{align-self:flex-start;background:var(--ai-bot-bg);border-bottom-left-radius:4px}
+      .ab-ai-msg--user{align-self:flex-end;background:var(--ai-user-bg);color:var(--ai-user-fg);border-bottom-right-radius:4px}
+      .ab-ai-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+      .ab-ai-chip{border:1px solid var(--ai-border);background:transparent;color:var(--ai-fg);border-radius:999px;padding:6px 11px;font:500 12px/1 inherit;cursor:pointer;transition:background .2s}
+      .ab-ai-chip:hover{background:rgba(128,128,128,.1)}
+      .ab-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--ai-border)}
+      .ab-ai-form input{flex:1;height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--ai-border);background:transparent;color:var(--ai-fg);font:400 13.5px/1 inherit;outline:none}
+      .ab-ai-form input:focus{border-color:var(--ai-accent)}
+      .ab-ai-send{width:40px;height:40px;border-radius:50%;border:0;background:var(--ai-user-bg);color:var(--ai-user-fg);cursor:pointer;display:grid;place-items:center;flex:none}
+      .ab-ai-send:disabled{opacity:.45;cursor:default}
     `;
     document.head.appendChild(style);
 
-    const btn = document.createElement('button');
-    btn.id = 'vapi-setup-launcher';
-    btn.type = 'button';
-    btn.setAttribute('aria-label', 'Open AI Assistant');
-    btn.innerHTML = '<i></i><span>Ask AI</span>';
-
-    const modal = document.createElement('div');
-    modal.id = 'vapi-setup-modal';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.innerHTML = `
-      <div id="vapi-setup-box">
-        <h3>Vapi AI Assistant Ready</h3>
-        <p>Assistant ID <code>${VAPI_ASSISTANT_ID}</code> is connected. Add your <strong>Vapi Public Key</strong> from Vapi Dashboard → API Keys to activate live voice &amp; chat.</p>
-        <input id="vapi-key-input" type="text" placeholder="Paste Vapi Public Key to test now..." autocomplete="off" />
-        <div id="vapi-setup-actions">
-          <button type="button" id="vapi-setup-close">Close</button>
-          <button type="button" class="primary" id="vapi-setup-save">Activate AI</button>
+    const root = document.createElement('div');
+    root.id = 'ab-ai-root';
+    root.innerHTML = `
+      <button id="ab-ai-fab" type="button" aria-label="Open AI Assistant"><i></i><span>Ask AI</span></button>
+      <section id="ab-ai-panel" role="dialog" aria-label="Abdullah Bajwa AI Assistant">
+        <header class="ab-ai-head">
+          <div class="ab-ai-title"><span class="ab-ai-dot"></span><div><b>Abdullah Bajwa · AI Assistant</b><span>Skills, experience &amp; projects</span></div></div>
+          <div class="ab-ai-actions">
+            <button type="button" class="ab-ai-icon" id="ab-ai-reset" aria-label="Reset chat" title="Reset chat">↻</button>
+            <button type="button" class="ab-ai-icon" id="ab-ai-close" aria-label="Close chat" title="Close">✕</button>
+          </div>
+        </header>
+        <div class="ab-ai-msgs" id="ab-ai-msgs"></div>
+        <div class="ab-ai-chips" id="ab-ai-chips">
+          <button type="button" class="ab-ai-chip" data-q="What are Abdullah's skills?">Skills</button>
+          <button type="button" class="ab-ai-chip" data-q="Tell me about Abdullah's work experience">Experience</button>
+          <button type="button" class="ab-ai-chip" data-q="What AI projects has he built?">AI Projects</button>
+          <button type="button" class="ab-ai-chip" data-q="How can I hire Abdullah?">Hire / Contact</button>
         </div>
-      </div>
+        <form class="ab-ai-form" id="ab-ai-form">
+          <input id="ab-ai-input" type="text" placeholder="Ask about skills, experience, projects..." autocomplete="off" />
+          <button type="submit" class="ab-ai-send" id="ab-ai-send" aria-label="Send">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </form>
+      </section>
     `;
+    document.body.appendChild(root);
 
-    btn.addEventListener('click', () => modal.classList.add('open'));
-    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
-    modal.querySelector('#vapi-setup-close').addEventListener('click', () => modal.classList.remove('open'));
-    modal.querySelector('#vapi-setup-save').addEventListener('click', () => {
-      const val = modal.querySelector('#vapi-key-input').value.trim();
-      if (!val) return;
-      try { localStorage.setItem('vapi_public_key', val); } catch (e) {}
-      mountVapiWidget(val);
+    const fab = document.getElementById('ab-ai-fab');
+    const panel = document.getElementById('ab-ai-panel');
+    const msgsEl = document.getElementById('ab-ai-msgs');
+    const chipsEl = document.getElementById('ab-ai-chips');
+    const form = document.getElementById('ab-ai-form');
+    const input = document.getElementById('ab-ai-input');
+    const sendBtn = document.getElementById('ab-ai-send');
+
+    function renderMessages() {
+      msgsEl.innerHTML = HISTORY.map(m =>
+        `<div class="ab-ai-msg ab-ai-msg--${m.role === 'user' ? 'user' : 'bot'}">${formatMsg(m.content)}</div>`
+      ).join('');
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+    }
+    renderMessages();
+
+    function setOpen(open) {
+      panel.classList.toggle('open', open);
+      fab.style.display = open ? 'none' : 'inline-flex';
+      if (open) setTimeout(() => input.focus(), 80);
+    }
+
+    async function sendMessage(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      HISTORY.push({ role: 'user', content: clean });
+      chipsEl.style.display = 'none';
+      renderMessages();
+      input.value = '';
+      sendBtn.disabled = true;
+
+      const typing = document.createElement('div');
+      typing.className = 'ab-ai-msg ab-ai-msg--bot';
+      typing.textContent = 'Thinking...';
+      msgsEl.appendChild(typing);
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+
+      let reply = '';
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: HISTORY.slice(-10) })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.reply) reply = data.reply;
+        }
+      } catch (e) {}
+
+      if (!reply) reply = localFallback(clean);
+      HISTORY.push({ role: 'assistant', content: reply });
+      renderMessages();
+      sendBtn.disabled = false;
+      input.focus();
+    }
+
+    fab.addEventListener('click', () => setOpen(true));
+    document.getElementById('ab-ai-close').addEventListener('click', () => setOpen(false));
+    document.getElementById('ab-ai-reset').addEventListener('click', () => {
+      HISTORY.splice(1);
+      chipsEl.style.display = 'flex';
+      renderMessages();
+    });
+    chipsEl.addEventListener('click', e => {
+      const b = e.target.closest('[data-q]');
+      if (b) sendMessage(b.dataset.q);
+    });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      sendMessage(input.value);
     });
 
-    document.body.appendChild(btn);
-    document.body.appendChild(modal);
+    window.openVapiAssistant = () => setOpen(true);
   }
 
-  window.openVapiAssistant = () => {
-    const key = getPublicKey();
-    if (key) {
-      const w = document.querySelector('vapi-widget');
-      const shadowBtn = w?.shadowRoot?.querySelector('button');
-      if (shadowBtn) shadowBtn.click();
-    } else {
-      document.getElementById('vapi-setup-modal')?.classList.add('open');
-    }
-  };
-
-  function init() {
-    const key = getPublicKey();
-    if (key) mountVapiWidget(key);
-    else mountSetupLauncher();
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountWidget);
+  else mountWidget();
 })();
