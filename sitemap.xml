@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://abdullah-bajwas-portfolio-website.vercel.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://abdullah-bajwas-portfolio-website.vercel.app/abdullah-bajwa.png</image:loc>
+      <image:title>Abdullah Bajwa</image:title>
+      <image:caption>Abdullah Bajwa — Freelance Web, iOS App &amp; AI Developer, UI/UX &amp; Graphic Designer</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://abdullah-bajwas-portfolio-website.vercel.app/web-developer/</loc>
