@@ -12,7 +12,7 @@
   function localFallback(text) {
     const q = String(text || '').toLowerCase();
     if (/hire|contact|email|book|price|cost|quote|project|kaam|rabta/.test(q)) {
-      return "You can hire Abdullah Bajwa by clicking **Hire me** on the website or emailing **ahsanstarn@gmail.com** with your scope, timeline, and budget. He replies within 1 business day!";
+      return "You can hire Abdullah Bajwa by clicking **Hire me** on the website or emailing **abdullahbajwa4090@gmail.com** with your scope, timeline, and budget. He replies within 1 business day!";
     }
     if (/ai|agent|vapi|llm|rag|bot|chatbot|voice/.test(q)) {
       return "Abdullah builds **AI Voice & Chat Agents**, **LLM workflows & tool calling**, **RAG knowledge bases**, and **custom AI web apps/copilots**. Open the **AI Development** door to see 6 featured AI systems!";
