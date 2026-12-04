@@ -192,7 +192,8 @@ body.ready .line>span{transform:none;opacity:1}
 .brand svg{font-size:1.5rem;color:var(--accent)}
 .hdr nav{flex:1;min-width:0}
 .nav{display:none}
-@media (min-width:1200px){.nav{display:flex;gap:1.4rem;font-size:1rem;white-space:nowrap}.menu-btn{display:none}}
+@media (min-width:1200px){.nav{display:flex;gap:clamp(.75rem,1.1vw,1.35rem);font-size:clamp(.875rem,.95vw,1rem);white-space:nowrap}.menu-btn{display:none}}
+@media (min-width:1200px) and (max-width:1380px){.clock__date{display:none}.clock__ds{display:inline}}
 
 /* small screens: clock on the left, menu on the right, the pull cord hangs between them */
 @media (max-width:1199.98px){.hdr nav{display:none}.hdr__right{flex:1;justify-content:space-between}}
@@ -200,7 +201,7 @@ body.ready .line>span{transform:none;opacity:1}
 .nav button{display:block}
 .nav button>span{display:inline-flex;align-items:center;gap:.25rem;opacity:.8}
 .caret{font-size:.75rem;opacity:.6}
-.hdr__right{display:flex;align-items:center;gap:.75rem}
+.hdr__right{display:flex;align-items:center;gap:.75rem;flex:none}
 .chip{border:1px solid var(--chip-line);background:var(--chip-bg);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border-radius:var(--radius-control)}
 .clock{display:flex;flex:none;white-space:nowrap;align-items:center;gap:.75rem;padding:.6rem .9rem;font-size:.875rem;color:rgba(var(--fg-rgb),.7)}
 .clock__ds{display:none;font-weight:500}
