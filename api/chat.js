@@ -4,6 +4,7 @@ About Abdullah Bajwa:
 - Role: Remote-first Freelance Web Developer, App Developer, AI Developer, UI/UX Designer, Graphic Designer & Photographer working with clients worldwide (US, UK, Canada, Australia, and globally).
 - Education: B.Tech in Computer Science from Pandit Deendayal Energy University (PDEU), Jul 2022 – May 2026.
 - Contact Email: abdullahbajwa4090@gmail.com (replies within 1 business day).
+- LinkedIn: https://www.linkedin.com/in/abdullah-bajwa-641786382/
 
 Core Skills & Services:
 1. Web Development: End-to-end websites, landing pages, interactive calculators/tools, responsive front-end & back-end, technical SEO, and performance optimization.
@@ -26,19 +27,19 @@ Guidelines:
 
 function localPortfolioReply(text) {
   const q = String(text || '').toLowerCase();
-  if (/hire|contact|email|book|price|cost|quote|project|kaam|rabta/.test(q)) {
-    return "You can hire Abdullah Bajwa by clicking the **Hire me** button on the site or emailing **abdullahbajwa4090@gmail.com** with your project scope, timeline, and budget. He replies within 1 business day!";
+  if (/\b(hire|contact|contect|email|mail|linkedin|reach|book|price|cost|quote|project|kaam|rabta|details?)\b/.test(q)) {
+    return "You can reach **Abdullah Bajwa** directly via:\n• **Email:** abdullahbajwa4090@gmail.com\n• **LinkedIn:** https://www.linkedin.com/in/abdullah-bajwa-641786382/\n\nOr click **Hire me** on the website — he replies within 1 business day!";
   }
-  if (/ai|agent|vapi|llm|rag|bot|chatbot|voice/.test(q)) {
+  if (/\b(ai|agent|vapi|llm|rag|bot|chatbot|voice)\b/.test(q)) {
     return "Abdullah builds **AI Voice & Chat Agents**, **LLM workflows & tool calling**, **RAG knowledge bases**, and **custom AI web apps/copilots**. Check out the **AI Development** door (`/ai-developer/`) to see 6 featured AI systems!";
   }
-  if (/exp|experience|work|history|story|job|intern|quicko|himspring|wbt|degree|edu|college/.test(q)) {
+  if (/\b(exp|experience|work|history|story|job|intern|quicko|himspring|wbt|degree|edu|college)\b/.test(q)) {
     return "**Abdullah Bajwa's Experience:**\n• **Independent Freelancer** (Oct 2026–Now): Websites, iOS apps, AI agents & design\n• **Graphic Designer @ Himspring LLC** (Jul–Sep 2026)\n• **UI/UX Designer @ Quicko Pvt Ltd** (Jan–Jun 2026): Figma & Framer financial tools\n• **Graphic Design Intern @ WBT** (Jan–May 2025)\n• **B.Tech Computer Science**, PDEU (2022–2026)";
   }
-  if (/skill|stack|know|kya|aata|service|web|app|ios|ui|ux|figma|graphic|photo/.test(q)) {
+  if (/\b(skill|skills|stack|know|kya|aata|service|services|web|app|ios|ui|ux|figma|graphic|photo)\b/.test(q)) {
     return "**Abdullah's Core Skills:**\n1. **Web Development** (HTML/CSS/JS, Next.js, Framer, SEO)\n2. **App Development** (Native iOS apps & games)\n3. **AI Development** (Voice/Chat Agents, RAG, LLM Copilots)\n4. **UI/UX Design** (Figma, wireframes, prototypes)\n5. **Graphic Design** (Adobe Illustrator, branding, pitch decks)\n6. **Photography** (Architecture, concerts, sport, product)";
   }
-  return "Hi! I'm **Abdullah Bajwa's AI Assistant**. Abdullah is a freelance **Web, App & AI Developer**, **UI/UX & Graphic Designer**, and **Photographer** (B.Tech CS, PDEU). Ask me about his **skills**, **work experience**, **AI/web projects**, or **how to hire him**!";
+  return "Hi! I'm **Abdullah Bajwa's AI Assistant**. Abdullah is a freelance **Web, App & AI Developer**, **UI/UX & Graphic Designer**, and **Photographer** (B.Tech CS, PDEU). Ask me about his **skills**, **work experience**, **AI/web projects**, or **contact details**!";
 }
 
 module.exports = async function handler(req, res) {
