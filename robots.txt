@@ -22,4 +22,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://abdullah-bajwas-portfolio-website.vercel.app/sitemap.xml
+Sitemap: https://abdullah-bajwa-portfolio-website.vercel.app/sitemap.xml
