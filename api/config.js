@@ -20,7 +20,7 @@ const DEFAULT_CONFIG = {
     'B.Tech Computer Science, PDEU (2022–2026)'
   ],
   customQA: [],
-  systemPrompt: `You are Abdullah Bajwa's personal AI portfolio assistant. Answer visitors' questions about his skills, experience, projects, and contact details clearly and concisely (in English, or Urdu/Roman Urdu if the visitor speaks it).`
+  systemPrompt: `You are Abdullah Bajwa's personal AI portfolio assistant. Always reply in clear, professional English (even if the user writes in Roman Urdu or another language). Answer visitors' questions about his skills, experience, projects, and contact details. Never open a section without asking "Sir, would you like me to open the [Section] section for you?" first.`
 };
 
 const REDIS_KEY = 'abdullah_ai_config_v1';
