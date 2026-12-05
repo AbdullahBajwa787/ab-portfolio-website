@@ -168,6 +168,10 @@ html[data-mode="dark"] .stage::after{background:radial-gradient(closest-side,rgb
 .sf__bot button{border:0;background:none;color:rgba(232,228,224,.65);font:inherit;cursor:pointer;padding:.4rem 0;transition:color .25s ease}
 .sf__bot button:hover{color:#fff}
 .sf__legal{display:inline-flex;align-items:center}.sf__legal a{color:inherit;text-decoration:none;transition:color .25s ease}.sf__legal a:hover{color:#fff}
+.sf.rv-ready .sf__eye,.sf.rv-ready .sf__h,.sf.rv-ready .sf__p,.sf.rv-ready .sf__cta,.sf.rv-ready .sf__cols{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.sf.rv-ready.in .sf__eye,.sf.rv-ready.in .sf__h,.sf.rv-ready.in .sf__p,.sf.rv-ready.in .sf__cta,.sf.rv-ready.in .sf__cols{opacity:1;transform:none}
+.sf.rv-ready.in .sf__h{transition-delay:.08s}.sf.rv-ready.in .sf__p{transition-delay:.16s}.sf.rv-ready.in .sf__cta{transition-delay:.24s}.sf.rv-ready.in .sf__cols{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){.sf.rv-ready .sf__eye,.sf.rv-ready .sf__h,.sf.rv-ready .sf__p,.sf.rv-ready .sf__cta,.sf.rv-ready .sf__cols{opacity:1;transform:none;transition:none}}
 
 .rn{position:sticky;top:0;z-index:40;background:rgba(232,228,224,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .3s ease,background .3s ease}
 html[data-mode="dark"] .rn{background:rgba(26,24,24,.8)}
@@ -176,13 +180,14 @@ html[data-mode="dark"] .rn{background:rgba(26,24,24,.8)}
 @media (min-width:1024px){.rn__in{padding-inline:clamp(2rem,6vw,5.5rem)}}
 .rn nav{flex:1;min-width:0;display:none}
 @media (min-width:1200px){.rn nav{display:block}}
-.rn nav ul{display:flex;flex-wrap:wrap;gap:.2rem 1.35rem;list-style:none;margin:0;padding:0;align-items:center}
-.rn nav button{border:0;background:none;padding:.35rem 0;font:500 .875rem/1 'Onest',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+.rn nav ul{display:flex;flex-wrap:nowrap;gap:.2rem clamp(.65rem,1vw,1.2rem);list-style:none;margin:0;padding:0;align-items:center}
+.rn nav button{border:0;background:none;padding:.35rem 0;font:500 clamp(.8rem,.86vw,.875rem)/1 'Onest',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
   color:rgba(var(--fg-rgb),.58);cursor:pointer;white-space:nowrap;transition:color .25s ease}
 .rn nav button:hover{color:var(--fg)}
 .rn nav button[aria-current]{color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:.38rem;text-decoration-thickness:1.5px}
-.rn__clock{margin-left:auto;display:inline-flex;align-items:center;gap:.5rem;height:2.75rem;padding:0 1.05rem;border-radius:999px;
+.rn__clock{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:.5rem;height:2.75rem;padding:0 1.05rem;border-radius:999px;
   border:1px solid rgba(var(--fg-rgb),.12);font-size:.875rem;color:rgba(var(--fg-rgb),.7);white-space:nowrap}
+@media (min-width:1200px) and (max-width:1380px){.rn__clock .d{display:none}}
 .rn__clock b{font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}.rn__clock span:first-child{color:rgba(var(--fg-rgb),.48)}
 @media (max-width:1199.98px){.rn__clock{display:none}}
 .rn__menu{margin-left:auto;display:inline-flex;align-items:center;gap:.45rem;height:2.75rem;padding:0 1.05rem;border-radius:999px;
@@ -525,8 +530,16 @@ if (!reduced){ addEventListener('scroll', () => { if (!ticking){ ticking = true;
     document.querySelectorAll('[data-ftime]').forEach(e => e.textContent = `${h % 12 || 12}:${String(n.getMinutes()).padStart(2, '0')}${h < 12 ? 'am' : 'pm'}`);
     document.querySelectorAll('[data-fyear]').forEach(e => e.textContent = n.getFullYear()); };
   tick(); setInterval(tick, 20000);
+  const sfEl = document.querySelector('.sf');
+  if (sfEl && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sfEl.classList.add('rv-ready');
+    const sfIo = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { sfEl.classList.add('in'); sfIo.disconnect(); }
+    }, { threshold: .12 });
+    sfIo.observe(sfEl);
+  }
 })();
 </script>
-<script src="../vapi-agent.js?v=5" defer></script>
+<script src="../vapi-agent.js?v=6" defer></script>
 </body>
 </html>

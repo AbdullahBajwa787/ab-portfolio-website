@@ -1060,7 +1060,10 @@ body{margin:0}
 .sf__bot button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.sf__bot button:hover{color:var(--sf-fg)}
 .sf__legal a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:rgba(var(--sf-rgb),.35)}.sf__legal a:hover{color:var(--sf-fg)}
 @media (pointer:coarse),(max-width:767.98px){.sf__legal a{min-height:44px;display:inline-flex;align-items:center}}
-@media (prefers-reduced-motion:reduce){.sf__eye i{animation:none}}
+@media (prefers-reduced-motion:reduce){.sf__eye i{animation:none}.sf .sf__eye,.sf .sf__h,.sf .sf__p,.sf .sf__cta,.sf .sf__cols{opacity:1;transform:none;transition:none}}
+.sf.rv-ready .sf__eye,.sf.rv-ready .sf__h,.sf.rv-ready .sf__p,.sf.rv-ready .sf__cta,.sf.rv-ready .sf__cols{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.sf.rv-ready.in .sf__eye,.sf.rv-ready.in .sf__h,.sf.rv-ready.in .sf__p,.sf.rv-ready.in .sf__cta,.sf.rv-ready.in .sf__cols{opacity:1;transform:none}
+.sf.rv-ready.in .sf__h{transition-delay:.08s}.sf.rv-ready.in .sf__p{transition-delay:.16s}.sf.rv-ready.in .sf__cta{transition-delay:.24s}.sf.rv-ready.in .sf__cols{transition-delay:.32s}
 /* ---------- floating back-to-top ---------- */
 .totop{--tt-bg:#1A1818;--tt-fg:#E8E4E0;--tt-ring:232,228,224;position:fixed;right:max(1.25rem,env(safe-area-inset-right));bottom:calc(max(1.25rem,env(safe-area-inset-bottom)) + 62px);z-index:60;
   display:grid;place-items:center;width:3.25rem;height:3.25rem;padding:0;border:0;border-radius:50%;background:var(--tt-bg);color:var(--tt-fg);cursor:pointer;
@@ -1465,6 +1468,14 @@ if(m<=2||c<=2||s)document.documentElement.classList.add('lite');})();
   };
   above(); addEventListener('load', above); addEventListener('resize', above);
   new MutationObserver(above).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
+  const sfEl = document.querySelector('.sf');
+  if (sfEl && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sfEl.classList.add('rv-ready');
+    const sfIo = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { sfEl.classList.add('in'); sfIo.disconnect(); }
+    }, { threshold: .12 });
+    sfIo.observe(sfEl);
+  }
   // floating back-to-top: appears after the first screen, shows scroll progress, flips colour over dark backgrounds
   const tt = document.querySelector('.totop');
   if (tt) {
@@ -3109,7 +3120,7 @@ try {
   });
 })();
 </script>
-<script src="vapi-agent.js?v=5" defer></script>
+<script src="vapi-agent.js?v=6" defer></script>
 </body>
 </html>
 

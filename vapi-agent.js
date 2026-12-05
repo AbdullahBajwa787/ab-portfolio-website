@@ -158,7 +158,7 @@
       .ab-ai-title{display:flex;align-items:center;gap:10px}
       .ab-ai-dot{width:9px;height:9px;border-radius:50%;background:#14b8a6;flex:none}
       .ab-ai-title b{display:block;font-size:14.5px;font-weight:600;line-height:1.2}
-      .ab-ai-title span{display:block;font-size:12px;color:var(--ai-muted)}
+      .ab-ai-sub{display:block;font-size:12px;color:var(--ai-muted)}
       .ab-ai-actions{display:flex;align-items:center;gap:6px}
       .ab-ai-icon{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--ai-fg);cursor:pointer;display:grid;place-items:center;opacity:.72}
       .ab-ai-icon:hover{opacity:1;background:rgba(128,128,128,.12)}
@@ -186,7 +186,7 @@
       <button id="ab-ai-fab" type="button" aria-label="Open AI Assistant"><i></i><span>Ask AI</span></button>
       <section id="ab-ai-panel" role="dialog" aria-label="Abdullah Bajwa AI Assistant">
         <header class="ab-ai-head">
-          <div class="ab-ai-title"><span class="ab-ai-dot"></span><div><b>Abdullah Bajwa · AI Assistant</b><span>Skills, experience &amp; projects</span></div></div>
+          <div class="ab-ai-title"><span class="ab-ai-dot"></span><div><b>Abdullah Bajwa · AI Assistant</b><span class="ab-ai-sub">Skills, experience &amp; projects</span></div></div>
           <div class="ab-ai-actions">
             <button type="button" class="ab-ai-icon" id="ab-ai-reset" aria-label="Reset chat" title="Reset chat">↻</button>
             <button type="button" class="ab-ai-icon" id="ab-ai-close" aria-label="Close chat" title="Close">✕</button>
@@ -331,7 +331,7 @@
         if (!data || !data.config) return;
         const c = data.config;
         const titleEl = panel.querySelector('.ab-ai-title b');
-        const subEl = panel.querySelector('.ab-ai-title span');
+        const subEl = panel.querySelector('.ab-ai-sub');
         if (titleEl && c.name) titleEl.textContent = c.name;
         if (subEl && c.subtitle) subEl.textContent = c.subtitle;
         if (c.greeting && HISTORY.length === 1 && HISTORY[0].role === 'assistant') {
